@@ -20,3 +20,5 @@ CMakeUserPresets.json
 /.cache/clangd/index/
 /.cache/
 .clangd
+
+.wakatime*
