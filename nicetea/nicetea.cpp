@@ -385,9 +385,18 @@ Sprite::Sprite()
 }
 Sprite::Sprite(const string &path)
 {
-	Texture = LoadTexture(path.c_str());
-	TextureDimetions = {static_cast<float>(Texture.width), static_cast<float>(Texture.height)};
-	TextureWasAllocatedHere = true;
+	Texture2D texture = LoadTexture(path.c_str());
+
+	if(IsTextureValid(texture)) {
+		Texture = texture;
+		TextureDimetions = {static_cast<float>(Texture.width), static_cast<float>(Texture.height)};
+		TextureWasAllocatedHere = true;
+	}
+	else {
+		Texture = {0, 0, 0, 0, 0};
+		TextureDimetions = {0.0f, 0.0f};
+		TextureWasAllocatedHere = false;
+	}
 	Rotation = 0.0f;
 	Scale = {1.0f, 1.0f};
 	Tint = WHITE;
@@ -405,8 +414,14 @@ Sprite::Sprite(Image image)
 }
 Sprite::Sprite(Texture2D texture)
 {
-	Texture = texture;
-	TextureDimetions = {static_cast<float>(Texture.width), static_cast<float>(Texture.height)};
+	if(IsTextureValid(texture)) {
+		Texture = texture;
+		TextureDimetions = {static_cast<float>(Texture.width), static_cast<float>(Texture.height)};
+	}
+	else {
+		Texture = {0, 0, 0, 0, 0};
+		TextureDimetions = {0.0f, 0.0f};
+	}
 	TextureWasAllocatedHere = false;
 	Rotation = 0.0f;
 	Scale = {1.0f, 1.0f};

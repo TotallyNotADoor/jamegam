@@ -18,6 +18,21 @@ set(BUILD_GAMES OFF CACHE BOOL "" FORCE)
 add_subdirectory(nicetea)
 
 
+#utils
+file(GLOB_RECURSE UTILS_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/utils/*.cpp"
+)
+if(UTILS_SOURCES)
+    add_library(utils STATIC ${UTILS_SOURCES})
+    target_include_directories(
+    utils PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src/utils"
+    )
+    target_link_libraries(utils PRIVATE
+      nicetea
+    )
+endif()
+
+
 # player
 file(GLOB_RECURSE PLAYER_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/src/player/*.cpp"
@@ -27,7 +42,10 @@ if(PLAYER_SOURCES)
     target_include_directories    (
     player PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src/player"
     )
-    target_link_libraries(player PRIVATE nicetea)
+    target_link_libraries(player PRIVATE
+      nicetea
+      $<$<TARGET_EXISTS:utils>:utils>
+    )
 endif()
 
 
@@ -40,7 +58,10 @@ if(OBJECTS_SOURCES)
     target_include_directories(
     objects PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src/objects"
     )
-    target_link_libraries(objects PRIVATE nicetea)
+    target_link_libraries(objects PRIVATE
+      nicetea
+      $<$<TARGET_EXISTS:utils>:utils>
+   )
 endif()
 
 
@@ -53,7 +74,10 @@ if(MUSIC_SOURCES)
     target_include_directories(
     music PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src/music"
     )
-    target_link_libraries(music PRIVATE nicetea)
+    target_link_libraries(music PRIVATE
+      nicetea
+      $<$<TARGET_EXISTS:utils>:utils>
+    )
 endif()
 
 
@@ -71,6 +95,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     $<$<TARGET_EXISTS:player>:player>
     $<$<TARGET_EXISTS:objects>:objects>
     $<$<TARGET_EXISTS:music>:music>
+    $<$<TARGET_EXISTS:utils>:utils>
 )
 
 if(PLATFORM STREQUAL "Web")
