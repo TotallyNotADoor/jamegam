@@ -28,11 +28,15 @@ inline unordered_map<string, unsigned int> Keybinds = {
 
 const unordered_map<string, string> Paths = {
 	{"levels", "res/levels/"},
-	{"visuals", "res/visuals/"}};
+	{"visuals", "res/visuals/"},
+	{"music", "res/music/"},
+	{"sfx", "res/sfx/"}};
 
 const unordered_map<string, string> Formats = {
 	{"levels", ".json"},
-	{"visuals", ".png"}};
+	{"visuals", ".png"},
+	{"music", ".ogg"},
+	{"visuals", ".wav"}};
 
 /******** Structs ********/
 struct LevelProperties
