@@ -1,4 +1,4 @@
-#include "nicetea.h"
+#include "thegame.h"
 
 #if defined(__EMSCRIPTEN__)
 #include <emscripten/emscripten.h>

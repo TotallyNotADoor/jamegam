@@ -33,6 +33,39 @@ if(UTILS_SOURCES)
 endif()
 
 
+# music
+file(GLOB_RECURSE MUSIC_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/music/*.cpp"
+)
+if(MUSIC_SOURCES)
+    add_library(music STATIC ${MUSIC_SOURCES})
+    target_include_directories(
+    music PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src/music"
+    )
+    target_link_libraries(music PRIVATE
+      nicetea
+      $<$<TARGET_EXISTS:utils>:utils>
+    )
+endif()
+
+
+# ui
+file(GLOB_RECURSE UI_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/ui/*.cpp"
+)
+if(UI_SOURCES)
+    add_library(ui STATIC ${UI_SOURCES})
+    target_include_directories(
+    ui PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src/ui"
+    )
+    target_link_libraries(ui PRIVATE
+      nicetea
+      $<$<TARGET_EXISTS:utils>:utils>
+      $<$<TARGET_EXISTS:music>:music>
+    )
+endif()
+
+
 # player
 file(GLOB_RECURSE PLAYER_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/src/player/*.cpp"
@@ -45,6 +78,8 @@ if(PLAYER_SOURCES)
     target_link_libraries(player PRIVATE
       nicetea
       $<$<TARGET_EXISTS:utils>:utils>
+      $<$<TARGET_EXISTS:music>:music>
+      $<$<TARGET_EXISTS:ui>:ui>
     )
 endif()
 
@@ -60,24 +95,10 @@ if(OBJECTS_SOURCES)
     )
     target_link_libraries(objects PRIVATE
       nicetea
+      $<$<TARGET_EXISTS:player>:player>
       $<$<TARGET_EXISTS:utils>:utils>
+      $<$<TARGET_EXISTS:music>:music>
    )
-endif()
-
-
-# music
-file(GLOB_RECURSE MUSIC_SOURCES CONFIGURE_DEPENDS
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/music/*.cpp"
-)
-if(MUSIC_SOURCES)
-    add_library(music STATIC ${MUSIC_SOURCES})
-    target_include_directories(
-    music PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src/music"
-    )
-    target_link_libraries(music PRIVATE
-      nicetea
-      $<$<TARGET_EXISTS:utils>:utils>
-    )
 endif()
 
 
@@ -96,6 +117,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     $<$<TARGET_EXISTS:objects>:objects>
     $<$<TARGET_EXISTS:music>:music>
     $<$<TARGET_EXISTS:utils>:utils>
+    $<$<TARGET_EXISTS:ui>:ui>
 )
 
 if(PLATFORM STREQUAL "Web")
